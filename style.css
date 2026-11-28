@@ -1,3 +1,10 @@
+/* =========================================================
+   TOKENS (Nord)
+   Polar Night  #2e3440 #3b4252 #434c5e #4c566a
+   Snow Storm   #d8dee9 #e5e9f0 #eceff4
+   Frost        #8fbcbb #88c0d0 #81a1c1 #5e81ac
+   Aurora       #bf616a #d08770 #ebcb8b #a3be8c #b48ead
+   ========================================================= */
 :root {
   --fg: #2e3440;
   --bg: #e5e9f0;
@@ -5,48 +12,96 @@
   --a2: #5e81ac;
   --a3: #4c566a;
   --a4: #eceff4;
-  --a5: #d8dee9; 
+  --a5: #d8dee9;
   --a6: #b48ead;
+  --red: #bf616a;
+
+  --grid-minor: rgba(94, 129, 172, 0.06);
+  --grid-major: rgba(94, 129, 172, 0.11);
+  --grid-step: 24px;
+  --surface: rgba(236, 239, 244, 0.9);
+  --hairline: rgba(76, 86, 106, 0.16);
+
   --font-primary: "Nebula", sans-serif;
   --font-mono: "Fira Code", monospace;
   --layout-max-width: 850px;
-  --shadow-base: 0 4px 6px rgba(46, 52, 64, 0.05);
-  --shadow-hover: 0 8px 15px rgba(46, 52, 64, 0.1);
+  --shadow-base: 0 1px 2px rgba(46, 52, 64, 0.04), 0 6px 18px rgba(46, 52, 64, 0.06);
+  --shadow-hover: 0 2px 4px rgba(46, 52, 64, 0.06), 0 10px 24px rgba(46, 52, 64, 0.12);
   --border-radius: 3px;
 }
 
 @font-face {
   font-family: "Nebula";
-  src: URL("fonts/NebulaSans-Medium") format("truetype");
+  src: url("fonts/NebulaSans-Medium.ttf") format("truetype");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "Fira Code";
-  src: URL("fonts/firacode.ttf") format("truetype");
+  src: url("fonts/firacode.ttf") format("truetype");
+  font-display: swap;
 }
 
-/* BASE */
+/* =========================================================
+   BASE: graph paper
+   ========================================================= */
+html {
+  scrollbar-color: var(--a3) var(--bg);
+}
+
 body {
   background-color: var(--bg);
+  /* Graph paper: major lines every 5 minor squares */
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    calc(var(--grid-step) * 5) calc(var(--grid-step) * 5),
+    calc(var(--grid-step) * 5) calc(var(--grid-step) * 5),
+    var(--grid-step) var(--grid-step),
+    var(--grid-step) var(--grid-step);
+  background-position: center top;
   color: var(--fg);
   font-family: var(--font-primary);
   font-weight: 400;
   font-style: normal;
   font-size: 1.05rem;
-  line-height: 1.4;
+  line-height: 1.5;
   text-align: justify;
   margin: 0;
   padding: 0;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--a1);
+  color: var(--fg);
 }
 
 a {
   color: var(--a2);
   text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 a:hover {
   color: var(--a1);
+}
+
+/* Inline links in running text get a quiet underline */
+.mid p a:not(.btn),
+.mid li > a {
+  text-decoration: underline;
+  text-decoration-color: rgba(94, 129, 172, 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.mid p a:not(.btn):hover,
+.mid li > a:hover {
+  text-decoration-color: currentColor;
 }
 
 h1, h2, h3 {
@@ -59,7 +114,7 @@ h1 {
   font-weight: 600;
   font-size: 2.2rem;
   text-align: center;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
   letter-spacing: -0.5px;
 }
 
@@ -68,44 +123,88 @@ h2 {
   margin-bottom: 0.75rem;
 }
 
+/* Blog post dates sit tight under their title */
+h2:has(+ small) {
+  margin-bottom: 0.1rem;
+}
+
+small {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--a3);
+}
+
 ul {
   padding-left: 1.2rem;
   margin-top: 0.25rem;
   margin-bottom: 0;
 }
 
-/* NAVIGATION */
+li::marker {
+  color: var(--a3);
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
 .site-nav {
-  background-color: var(--bg);
+  background-color: rgba(229, 233, 240, 0.75);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .site-nav__inner {
   max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: 10px 5%;
+  padding: 12px 5%;
   display: flex;
   justify-content: flex-start;
   gap: 25px;
 }
 
 .site-nav__link {
+  position: relative;
   font-family: var(--font-mono);
   font-size: 0.95rem;
-  color: var(----bg);
+  color: var(--a3);
+  padding-bottom: 2px;
+}
+
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--a1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
 }
 
 .site-nav__link:hover {
   color: var(--fg);
 }
 
-.site-nav__link[aria-current="page"] {
-  font-weight: 600;
-  border-bottom: 2px solid var(--a2);
+.site-nav__link:hover::after {
+  transform: scaleX(1);
 }
 
-/* TYPOGRAPHY COMPONENTS */
+.site-nav__link[aria-current="page"] {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.site-nav__link[aria-current="page"]::after {
+  background: var(--a2);
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   TYPOGRAPHY COMPONENTS
+   ========================================================= */
 .mid {
-  padding: 1.5rem 5% 3rem;
+  padding: 2rem 5% 3.5rem;
   max-width: var(--layout-max-width);
   margin: 0 auto;
 }
@@ -127,7 +226,9 @@ ul {
   border-color: var(--a1);
 }
 
-/* LISTS & COLLAPSIBLES */
+/* =========================================================
+   LISTS & COLLAPSIBLES
+   ========================================================= */
 .item {
   margin-bottom: 1.2rem;
 }
@@ -146,7 +247,7 @@ ul {
 .item-title {
   font-weight: 600;
   font-size: 1.1rem;
-  color: var(--a2);
+  color: var(--fg);
 }
 
 .item-date {
@@ -180,6 +281,10 @@ summary {
   list-style: none;
 }
 
+summary:hover {
+  color: var(--a3);
+}
+
 summary::-webkit-details-marker {
   display: none;
 }
@@ -188,8 +293,9 @@ summary::before {
   content: '▶';
   position: absolute;
   left: -1.2rem;
-  top: 0.25rem;
+  top: 0.3rem;
   font-size: 0.7rem;
+  color: var(--a3);
   transition: transform 0.2s ease;
 }
 
@@ -197,8 +303,9 @@ details[open] > summary::before {
   transform: rotate(90deg);
 }
 
-
-/* ICONS */
+/* =========================================================
+   ICONS
+   ========================================================= */
 .icons {
   display: flex;
   justify-content: center;
@@ -216,11 +323,13 @@ details[open] > summary::before {
 .icon {
   width: 1.6em;
   height: auto;
-  transition: transform 0.2s ease;
+  opacity: 0.85;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .icon_link:hover .icon {
   transform: scale(1.15);
+  opacity: 1;
 }
 
 .description {
@@ -260,7 +369,9 @@ details[open] > summary::before {
   transform: translateX(-50%) translateY(0);
 }
 
-/* GRIDS */
+/* =========================================================
+   GRIDS
+   ========================================================= */
 .modules-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -274,7 +385,15 @@ details[open] > summary::before {
   list-style-type: none;
   padding: 0.75rem 1rem;
   border-radius: var(--border-radius);
-  border: none;
+  border: 1px solid var(--hairline);
+  background: rgba(229, 233, 240, 0.55);
+}
+
+.modules-grid > li > strong {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--a3);
 }
 
 .modules-grid ul {
@@ -287,16 +406,35 @@ details[open] > summary::before {
   font-size: 0.9rem;
 }
 
-/* BOXES (Sections) */
+/* =========================================================
+   BOXES: styled like a theorem environment, ending in ∎
+   ========================================================= */
 .box {
-  background-color: var(--a4);
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--a2);
   border-radius: var(--border-radius);
-  margin: 1.25rem 0;
-  padding: 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem 1.5rem 1.75rem;
   box-shadow: var(--shadow-base);
 }
 
-/* CALLOUTS */
+.box::after {
+  content: "∎";
+  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "DejaVu Sans", serif;
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--a3);
+  opacity: 0.45;
+}
+
+/* =========================================================
+   CALLOUTS
+   ========================================================= */
 a:has(.callout) {
   text-decoration: none;
 }
@@ -320,28 +458,30 @@ a:hover .callout {
   transform: translateY(-2px);
 }
 
-
-/* STANDARD BUTTONS */
+/* =========================================================
+   STANDARD BUTTONS
+   ========================================================= */
 .btn {
   display: block;
   background-color: var(--a2);
-  color: var(--bg);
-  font-family: "Nebula", monospace;
-  font-size: 1.05rem;
+  color: var(--a4);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
   font-weight: 500;
   border-radius: var(--border-radius);
   width: max-content;
-  padding: 12px 25px;
+  padding: 11px 24px;
   margin: 15px auto; /* Centers standalone buttons automatically */
   text-align: center;
   text-decoration: none;
-  border-bottom: none; /* Overrides the global link underline */
+  border-bottom: none;
   box-shadow: var(--shadow-base);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .btn:hover {
-  color: var(--bg); /* Prevents the text from turning blue on hover */
+  color: var(--a4);
+  background-color: #4c6f99;
   border-bottom: none;
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
@@ -350,6 +490,13 @@ a:hover .callout {
 .btn:active {
   transform: translateY(1px);
   box-shadow: var(--shadow-base);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--a1);
+  outline-offset: 3px;
 }
 
 /* BUTTON GROUPS (Centered, side-by-side) */
@@ -362,36 +509,40 @@ a:hover .callout {
 }
 
 .button-group .btn {
-  margin: 0; /* Prevents flexbox items from fighting with auto-margins */
+  margin: 0;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* =========================================================
+   MOBILE RESPONSIVENESS
+   ========================================================= */
 @media (max-width: 768px) {
   body {
     text-align: left;
   }
+
   .box {
     margin: 1rem 0;
-    padding: 1.25rem;
+    padding: 1.25rem 1.25rem 1.6rem;
   }
-  
+
   .item-row {
     flex-direction: column;
     align-items: flex-start;
   }
-  
+
   .item-date {
     margin-left: 0;
     margin-top: 0.15rem;
   }
-  
+
   .site-nav__inner {
     justify-content: center;
   }
-  
+
   h1 {
     font-size: 1.8rem;
   }
+
   /* Reorder Modules on Mobile */
   .modules-grid {
     display: flex;
@@ -409,8 +560,15 @@ a:hover .callout {
   .modules-grid > li:nth-child(9) { order: 7; } /* TT Year 1 */
 }
 
-/* Image grid */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
 
+/* =========================================================
+   IMAGE GRID
+   ========================================================= */
 .image-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -429,8 +587,9 @@ a:hover .callout {
   }
 }
 
-/* Code */
-
+/* =========================================================
+   CODE (Nord)
+   ========================================================= */
 .code-block {
   background: var(--fg);
   color: var(--a4);
@@ -488,6 +647,8 @@ a:hover .callout {
 
 .code-example {
   margin: 1.25rem 0;
+  box-shadow: var(--shadow-base);
+  border-radius: var(--border-radius);
 }
 
 .code-example figcaption {
@@ -504,9 +665,22 @@ a:hover .callout {
   border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 
+/* Window dots on code captions, in Aurora colours */
+.code-example figcaption::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #bf616a;
+  box-shadow: 14px 0 0 #ebcb8b, 28px 0 0 #a3be8c;
+  margin-right: 2.5rem;
+}
+
 .code-language {
   color: #88c0d0;
   font-size: 0.75rem;
+  margin-left: auto;
 }
 
 .code-example .code-block {
