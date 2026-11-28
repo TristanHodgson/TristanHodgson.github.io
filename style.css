@@ -407,29 +407,16 @@ details[open] > summary::before {
 }
 
 /* =========================================================
-   BOXES: styled like a theorem environment, ending in ∎
+   BOXES: styled like a theorem environment
    ========================================================= */
 .box {
-  position: relative;
   background-color: var(--surface);
   border: 1px solid var(--hairline);
   border-left: 3px solid var(--a2);
   border-radius: var(--border-radius);
   margin: 1.5rem 0;
-  padding: 1.5rem 1.5rem 1.75rem;
+  padding: 1.5rem;
   box-shadow: var(--shadow-base);
-}
-
-.box::after {
-  content: "∎";
-  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", "DejaVu Sans", serif;
-  position: absolute;
-  right: 0.9rem;
-  bottom: 0.55rem;
-  font-size: 0.95rem;
-  line-height: 1;
-  color: var(--a3);
-  opacity: 0.45;
 }
 
 /* =========================================================
@@ -522,7 +509,7 @@ summary:focus-visible {
 
   .box {
     margin: 1rem 0;
-    padding: 1.25rem 1.25rem 1.6rem;
+    padding: 1.25rem;
   }
 
   .item-row {
